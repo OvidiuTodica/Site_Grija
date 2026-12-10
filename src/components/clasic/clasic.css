@@ -1,0 +1,87 @@
+/* Clasic theme: calm, familiar NGO look. */
+.clasic {
+  --c-primary: #0e8f9b;
+  --c-primary-dark: #0a5f67;
+  --c-primary-soft: #e6f4f5;
+  --c-accent: #e2574c;
+  --c-ink: #1f2d33;
+  --c-muted: #55666d;
+  --c-line: #dde7e9;
+  --c-bg-alt: #f5f9fa;
+  color: var(--c-ink);
+  background: #fff;
+  font-family: var(--font-clasic-body), system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.clasic h1,
+.clasic h2,
+.clasic h3 {
+  font-family: var(--font-clasic-head), system-ui, sans-serif;
+  line-height: 1.2;
+}
+
+.clasic a:focus-visible,
+.clasic button:focus-visible,
+.clasic summary:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.clasic .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.clasic .btn-primary {
+  background: var(--c-accent);
+  color: #fff;
+}
+.clasic .btn-primary:hover {
+  background: #c9463c;
+}
+.clasic .btn-outline {
+  border: 2px solid var(--c-primary);
+  color: var(--c-primary-dark);
+}
+.clasic .btn-outline:hover {
+  background: var(--c-primary);
+  color: #fff;
+}
+
+.clasic .ph {
+  background: repeating-linear-gradient(45deg, #e9eef0 0 12px, #e2e9eb 12px 24px);
+  color: #8a9aa0;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Gentle fade-in on scroll, CSS only. Content is fully visible without support or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .clasic .fade-in {
+      animation: clasic-fade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes clasic-fade {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
