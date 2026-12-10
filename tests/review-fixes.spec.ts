@@ -1,31 +1,5 @@
-import { test, expect, type Page } from "@playwright/test";
-
-/** WCAG contrast ratio of an element's text colour on its first opaque background. */
-async function contrastOf(page: Page, selector: string) {
-  return page.locator(selector).first().evaluate((el) => {
-    const parse = (c: string) => (c.match(/[\d.]+/g) ?? []).map(Number);
-    const lum = ([r, g, b]: number[]) => {
-      const f = (v: number) => {
-        const s = v / 255;
-        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-      };
-      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
-    };
-    const fg = parse(getComputedStyle(el).color);
-    let node: Element | null = el;
-    let bg = [255, 255, 255];
-    while (node) {
-      const c = parse(getComputedStyle(node).backgroundColor);
-      if (c.length >= 3 && (c[3] ?? 1) > 0.95) {
-        bg = c;
-        break;
-      }
-      node = node.parentElement;
-    }
-    const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
-    return (a + 0.05) / (b + 0.05);
-  });
-}
+import { test, expect } from "@playwright/test";
+import { contrastOf } from "./helpers/contrast";
 
 test("/modern stays usable when the 3D chunk fails to load", async ({ page }) => {
   await page.route(/react-three|three_build|three\.module/, (route) => route.abort());

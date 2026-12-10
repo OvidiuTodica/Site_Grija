@@ -15,6 +15,11 @@ export default function Index() {
             B — Modern
           </Link>
         </li>
+        <li>
+          <Link className="underline underline-offset-4" href="/ekg">
+            C — O zi de caravană (EKG)
+          </Link>
+        </li>
       </ul>
     </main>
   );
