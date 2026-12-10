@@ -6,6 +6,8 @@ export default defineConfig({
   testDir: "./tests",
   timeout: 30_000,
   fullyParallel: true,
+  // /ekg renders WebGL on the CPU in headless Chrome; more workers starve each other.
+  workers: process.env.CI ? 2 : 4,
   reporter: "line",
   use: {
     baseURL: `http://localhost:${PORT}`,

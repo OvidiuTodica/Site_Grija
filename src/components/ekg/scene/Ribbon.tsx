@@ -62,6 +62,8 @@ export function Ribbon({ curve, headRef, lite }: Props) {
     return m;
   }, [lite]);
 
+  const mesh = useRef<THREE.Mesh>(null);
+
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     const b = beat(t % 1);
@@ -69,12 +71,13 @@ export function Ribbon({ curve, headRef, lite }: Props) {
     // The pulse leaves the point in view and runs about 1.5 beats ahead in one second.
     pulse.current.uHead.value = head + (t % 1) * 0.16;
     pulse.current.uBeat.value = b;
-    material.emissiveIntensity = 0.1 + b * 0.55;
+    const m = mesh.current?.material as THREE.MeshPhysicalMaterial | undefined;
+    if (m) m.emissiveIntensity = 0.1 + b * 0.55;
   });
 
   return (
     <group>
-      <mesh geometry={tube} material={material} />
+      <mesh ref={mesh} geometry={tube} material={material} />
     </group>
   );
 }

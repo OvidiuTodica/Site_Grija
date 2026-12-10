@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { stops } from "../day";
@@ -72,24 +72,29 @@ export function Sky({ blobs = 3 }: { blobs?: number }) {
     [blobs],
   );
 
+  const mat = useRef<THREE.ShaderMaterial>(null);
+
   useFrame((state, delta) => {
+    const u = mat.current?.uniforms;
+    if (!u) return;
     const t = state.clock.elapsedTime;
     const { index, mix } = dayPosition(progress.value, progress.stops);
     const next = Math.min(index + 1, palette.length - 1);
     const m = THREE.MathUtils.smoothstep(mix, 0.15, 0.85);
     (["uC1", "uC2", "uC3"] as const).forEach((k, i) => {
-      uniforms[k].value.lerpVectors(palette[index][i], palette[next][i], m);
+      u[k].value.lerpVectors(palette[index][i], palette[next][i], m);
     });
     const speed = 1 + Math.min(Math.abs(progress.velocity), 40) * 0.05;
-    uniforms.uTime.value += Math.min(delta, 0.1) * speed;
-    uniforms.uBeat.value = beat(t % 1);
-    uniforms.uAspect.value = size.width / Math.max(size.height, 1);
+    u.uTime.value += Math.min(delta, 0.1) * speed;
+    u.uBeat.value = beat(t % 1);
+    u.uAspect.value = size.width / Math.max(size.height, 1);
   });
 
   return (
     <mesh frustumCulled={false} renderOrder={-1}>
       <planeGeometry args={[2, 2]} />
       <shaderMaterial
+        ref={mat}
         vertexShader={vertex}
         fragmentShader={fragment}
         uniforms={uniforms}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { dayPosition, progress } from "../motion/progress";
@@ -21,14 +21,18 @@ type Props = {
  * camera frames that beat's R-peak; between sections it glides along the line.
  */
 export function CameraRig({ curve, stopT, headRef, side, dist }: Props) {
-  const pos = useMemo(() => new THREE.Vector3(), []);
-  const look = useMemo(() => new THREE.Vector3(), []);
-  const want = useMemo(() => new THREE.Vector3(), []);
-  const wantLook = useMemo(() => new THREE.Vector3(), []);
-  const fog = useMemo(() => new THREE.Color(), []);
-  const started = useMemo(() => ({ done: false }), []);
+  // Scratch state for the frame loop, kept in refs so it can change between frames.
+  const v = useRef({
+    pos: new THREE.Vector3(),
+    look: new THREE.Vector3(),
+    want: new THREE.Vector3(),
+    wantLook: new THREE.Vector3(),
+    fog: new THREE.Color(),
+    started: false,
+  });
 
   useFrame((state, delta) => {
+    const { pos, look, want, wantLook, fog } = v.current;
     const { index, mix, tail } = dayPosition(progress.value, progress.stops);
     const last = stopT.length - 1;
     let u: number;
@@ -44,10 +48,10 @@ export function CameraRig({ curve, stopT, headRef, side, dist }: Props) {
     wantLook.set(at.x - side * 0.6, 2.1 + (dist - 1) * 1.6, at.z - 1.2 - side * 0.8);
 
     const cam = state.camera;
-    if (!started.done) {
+    if (!v.current.started) {
       pos.copy(want);
       look.copy(wantLook);
-      started.done = true;
+      v.current.started = true;
     }
     const k = Math.min(delta, 0.1);
     pos.x = THREE.MathUtils.damp(pos.x, want.x, 4, k);
