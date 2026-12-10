@@ -10,7 +10,7 @@ export function Stats() {
               {s.value}
               {s.suffix}
             </strong>
-            <span className="mt-1 block text-white/90">{s.label}</span>
+            <span className="mt-1 block text-white">{s.label}</span>
           </li>
         ))}
       </ul>

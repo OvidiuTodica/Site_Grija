@@ -11,9 +11,9 @@ export function Nav() {
           </svg>
           {placeholder.brand}
         </a>
-        <nav aria-label="Meniu principal" className="hidden md:block">
+        <nav aria-label="Meniu principal" className="hidden lg:block">
           <ul className="flex gap-8 text-[0.95rem]">
-            {placeholder.nav.slice(0, 4).map((l) => (
+            {placeholder.nav.map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="link-draw py-1">
                   {l.label}
@@ -22,9 +22,25 @@ export function Nav() {
             ))}
           </ul>
         </nav>
-        <a href="#implica-te" className="btn btn-solid !min-h-11 !px-5 text-[0.95rem]">
-          Donează
-        </a>
+        <div className="flex items-center gap-2">
+          <a href="#implica-te" className="btn btn-solid !min-h-11 !px-5 text-[0.95rem]">
+            Donează
+          </a>
+          <details data-test="mobile-menu" className="relative lg:hidden">
+            <summary className="btn btn-ghost !min-h-11 !px-4 cursor-pointer list-none text-[0.95rem]">Meniu</summary>
+            <nav aria-label="Meniu mobil">
+              <ul className="absolute right-0 mt-2 w-60 rounded-2xl border border-[var(--m-line)] bg-[var(--m-bg)] p-2 shadow-lg">
+                {placeholder.nav.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="flex min-h-11 items-center rounded-xl px-4 hover:bg-[var(--m-surface)]">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
   );

@@ -1,10 +1,28 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import { HeartPoster } from "./HeartPoster";
 
-const HeartCanvas = dynamic(() => import("./HeartCanvas"), { ssr: false });
+// If the 3D chunk fails to load, render nothing: the poster stays.
+const HeartCanvas = dynamic(
+  () => import("./HeartCanvas").catch(() => ({ default: () => null })),
+  { ssr: false },
+);
+
+/** Keeps a 3D runtime error from taking down the page; the poster stays visible. */
+class Keep3dSafe extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onError();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 function webglAvailable(): boolean {
   try {
@@ -45,7 +63,11 @@ export function HeartVisual() {
   return (
     <div ref={box} className="absolute inset-0">
       <HeartPoster hidden={ready} />
-      {use3d && <HeartCanvas active={inView} onReady={() => setReady(true)} />}
+      {use3d && (
+        <Keep3dSafe onError={() => setReady(false)}>
+          <HeartCanvas active={inView} onReady={() => setReady(true)} />
+        </Keep3dSafe>
+      )}
     </div>
   );
 }

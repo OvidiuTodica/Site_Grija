@@ -6,7 +6,7 @@ const icons = [Stethoscope, HeartPulse, Activity, Truck];
 export function SectionTitle({ kicker, title }: { kicker: string; title: string }) {
   return (
     <div className="mx-auto mb-10 max-w-2xl text-center">
-      <p className="font-semibold text-[var(--c-primary)]">{kicker}</p>
+      <p className="font-semibold text-[var(--c-primary-dark)]">{kicker}</p>
       <h2 className="mt-2 text-3xl font-bold md:text-4xl">{title}</h2>
       <span className="mx-auto mt-4 block h-1 w-16 rounded bg-[var(--c-accent)]" aria-hidden />
     </div>
