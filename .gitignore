@@ -30,3 +30,8 @@ CLAUDE.local.md
 .DS_Store
 Thumbs.db
 *.log
+
+# playwright test output
+/test-results/
+/playwright-report/
+/blob-report/
