@@ -1,0 +1,10 @@
+# Normalize text files; keep LF in the repo.
+* text=auto
+
+# Shell scripts must keep LF on checkout, or sh fails on Windows clones.
+*.sh text eol=lf
+.claude/skills/impeccable/scripts/impeccable text eol=lf
+
+# Windows batch files keep CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
