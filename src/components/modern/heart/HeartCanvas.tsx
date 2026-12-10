@@ -4,12 +4,8 @@ import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, Line } from "@react-three/drei";
+import { beat } from "@/lib/beat";
 
-/** Two-bump heartbeat (lub-dub) in 0..1 for phase p in 0..1. */
-function beat(p: number) {
-  const g = (x: number, c: number, w: number) => Math.exp(-((x - c) ** 2) / w);
-  return g(p, 0.04, 0.0018) + 0.55 * g(p, 0.22, 0.0025);
-}
 
 function useHeartGeometry() {
   return useMemo(() => {
