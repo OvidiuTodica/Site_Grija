@@ -20,7 +20,7 @@ export function Places() {
   usePulseRoute(svg);
   return (
     <section id="actiuni" className="screen" aria-labelledby="locuri-title">
-      <div className="wrap grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div className="wrap grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <p className="kicker">Unde am fost</p>
           <h2 id="locuri-title" className="mt-4">

@@ -3,7 +3,7 @@
   --m-bg: #f7f9fa;
   --m-surface: #ecf0f2;
   --m-ink: #1f3038;
-  --m-muted: #52646c;
+  --m-muted: #44565e;
   --m-accent: #0d7480;
   --m-accent-ink: #ffffff;
   --m-line: #d6dee2;
@@ -55,7 +55,7 @@
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding-block: clamp(72px, 10vh, 120px);
+  padding-block: clamp(72px, 10vh, 120px) clamp(56px, 8vh, 120px);
 }
 
 /* Buttons: step on hover, press on click. */
@@ -184,4 +184,14 @@
   border-radius: 22px;
   overflow: hidden;
   position: relative;
+}
+
+/* Focus ring stays visible on the dark video section. */
+.modern .text-white a:focus-visible,
+.modern .text-white button:focus-visible,
+.modern .text-white [tabindex="0"]:focus-visible {
+  outline-color: #7fe3ec;
+}
+.modern .text-white [data-test="video-rail"]:focus {
+  outline-color: #7fe3ec;
 }

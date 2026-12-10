@@ -14,7 +14,7 @@ export function Services() {
           </div>
           <div className="ph aspect-[4/3] rounded-[20px]">Foto</div>
         </div>
-        <ol className="self-center border-t border-[var(--m-line)]">
+        <ol className="self-start border-t border-[var(--m-line)]">
           {placeholder.services.map((s, i) => (
             <li
               key={s.title}

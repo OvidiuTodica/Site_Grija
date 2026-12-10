@@ -7,7 +7,7 @@ function Stat({ value, suffix, label }: { value: number; suffix: string; label: 
   const { ref, value: shown } = useCountUp<HTMLElement>(value);
   return (
     <li className="border-t border-[var(--m-ink)] pt-6">
-      <strong ref={ref} className="block text-[clamp(4rem,10vw,9rem)] font-normal leading-none tracking-[-0.05em] tabular-nums">
+      <strong ref={ref} className="block text-[clamp(3.25rem,5vw,4.75rem)] font-normal leading-none tracking-[-0.05em] tabular-nums">
         {shown}
         {suffix}
       </strong>
@@ -18,7 +18,7 @@ function Stat({ value, suffix, label }: { value: number; suffix: string; label: 
 
 export function Numbers() {
   return (
-    <section className="screen" aria-labelledby="cifre-title">
+    <section id="despre" className="screen" aria-labelledby="cifre-title">
       <div className="wrap">
         <p className="kicker">În cifre</p>
         <h2 id="cifre-title" className="mt-4 max-w-3xl">

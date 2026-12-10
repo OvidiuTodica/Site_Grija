@@ -27,13 +27,13 @@ export function Steps() {
         });
         items.forEach((el, i) => {
           if (i === 0) return;
-          tl.fromTo(el, { opacity: 0.25 }, { opacity: 1, duration: 1 }).to(
+          tl.fromTo(el, { opacity: 0.5 }, { opacity: 1, duration: 1 }).to(
             items[i - 1],
-            { opacity: 0.25, duration: 1 },
+            { opacity: 0.5, duration: 1 },
             "<",
           );
         });
-        gsap.set(items.slice(1), { opacity: 0.25 });
+        gsap.set(items.slice(1), { opacity: 0.5 });
       });
       return () => mm.revert();
     },
@@ -51,8 +51,8 @@ export function Steps() {
         </div>
         <ol className="grid gap-10">
           {placeholder.steps.map((s, i) => (
-            <li key={s.title} data-step className="grid grid-cols-[4.5rem_1fr] gap-5">
-              <span className="text-[3.5rem] leading-none tracking-[-0.05em] text-[var(--m-accent)]">{i + 1}</span>
+            <li key={s.title} data-step className="grid grid-cols-[2.5rem_1fr] gap-4 lg:grid-cols-[4.5rem_1fr] lg:gap-5">
+              <span className="text-[2rem] leading-none lg:text-[3.5rem] tracking-[-0.05em] text-[var(--m-accent)]">{i + 1}</span>
               <div>
                 <h3 className="text-[clamp(1.6rem,2.4vw,2.2rem)]">{s.title}</h3>
                 <p className="mt-2 max-w-md text-[var(--m-muted)]">{s.text}</p>
