@@ -12,6 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party Claude Code skills and tool caches, not project code:
+    ".claude/**",
+    ".impeccable-engine/**",
+    ".superpowers/**",
+    ".playwright-mcp/**",
+    "test-results/**",
+    "playwright-report/**",
   ]),
 ]);
 

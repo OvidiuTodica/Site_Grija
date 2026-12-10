@@ -32,7 +32,7 @@
   text-wrap: balance;
 }
 .modern h1 {
-  font-size: clamp(2.6rem, 6.4vw, 6rem);
+  font-size: clamp(2.6rem, 5.4vw, 5.2rem);
 }
 .modern h2 {
   font-size: clamp(2.1rem, 4.4vw, 4rem);
