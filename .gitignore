@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# Next.js / build
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code local-only files
+.claude/settings.local.json
+CLAUDE.local.md
+
+# skill caches and review artifacts
+.impeccable-engine/
+.impeccable/
+.taste-skill/
+.playwright-mcp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
