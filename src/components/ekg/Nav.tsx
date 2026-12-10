@@ -4,12 +4,14 @@ export function Nav() {
   return (
     <header className="ekg-nav" data-test="ekg-nav">
       <div className="wrap bar">
-        <a href="#acasa" className="flex min-h-11 items-center gap-2.5 font-semibold tracking-tight">
+        <a href="#acasa" aria-label={placeholder.brand} className="flex min-h-11 min-w-11 items-center gap-2.5 font-semibold tracking-tight">
           <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden>
             <circle cx="16" cy="16" r="15" fill="var(--e-ink)" />
             <path d="M6 17h5l2-5 3 9 2.5-6H26" fill="none" stroke="#ffd2b8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span className="whitespace-nowrap">{placeholder.brand}</span>
+          <span aria-hidden className="hidden whitespace-nowrap sm:inline">
+            {placeholder.brand}
+          </span>
         </a>
         <nav aria-label="Meniu principal" className="hidden lg:block">
           <ul className="flex gap-7 text-[0.95rem] font-medium">

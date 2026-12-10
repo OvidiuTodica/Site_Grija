@@ -46,3 +46,18 @@ test.describe("/ekg phone menu", () => {
     for (const h of hrefs) await expect(page.locator(h)).toHaveCount(1);
   });
 });
+
+test.describe("ekg nav on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test("every nav control sits inside the screen", async ({ page }) => {
+    await page.goto("/ekg");
+    const outside = await page.evaluate(() =>
+      Array.from(document.querySelectorAll<HTMLElement>("[data-test=ekg-nav] a, [data-test=ekg-nav] summary"))
+        .filter((el) => el.offsetParent !== null && el.closest("ul") === null)
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.left < 0 || r.right > window.innerWidth)
+        .map((r) => Math.round(r.right)),
+    );
+    expect(outside).toEqual([]);
+  });
+});

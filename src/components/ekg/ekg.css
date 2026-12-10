@@ -261,3 +261,8 @@
   box-shadow: 0 18px 40px -28px rgb(16 38 45 / 0.5);
   color: var(--e-ink);
 }
+
+/* With the 3D day running, the ECG peak is the hero's picture. */
+.ekg[data-scene="on"] [data-slot="hero"] {
+  visibility: hidden;
+}

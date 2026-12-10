@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
-import { beat, progress } from "./progress";
+import { beat, measureStops, progress } from "./progress";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -31,6 +31,12 @@ export function EkgMotion() {
         root.setAttribute("data-progress", self.progress.toFixed(3));
       },
     });
+
+    const measure = () => {
+      progress.stops = measureStops();
+    };
+    measure();
+    ScrollTrigger.addEventListener("refresh", measure);
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -85,6 +91,7 @@ export function EkgMotion() {
     });
 
     return () => {
+      ScrollTrigger.removeEventListener("refresh", measure);
       track.kill();
       mm.revert();
     };
