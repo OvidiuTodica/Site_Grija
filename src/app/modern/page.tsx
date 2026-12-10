@@ -2,6 +2,7 @@ import { Schibsted_Grotesk } from "next/font/google";
 import "@/components/modern/modern.css";
 import { Nav } from "@/components/modern/Nav";
 import { Hero } from "@/components/modern/Hero";
+import { HeartVisual } from "@/components/modern/heart/HeartVisual";
 import { Services } from "@/components/modern/Services";
 import { Places } from "@/components/modern/Places";
 import { VideoRail } from "@/components/modern/VideoRail";
@@ -17,7 +18,7 @@ export default function ModernPage() {
     <div className={`modern ${font.variable}`}>
       <Nav />
       <main>
-        <Hero />
+        <Hero visual={<HeartVisual />} />
         <Services />
         <Places />
         <VideoRail />
