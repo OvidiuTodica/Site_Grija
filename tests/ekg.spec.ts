@@ -61,3 +61,24 @@ test.describe("ekg nav on a phone", () => {
     expect(outside).toEqual([]);
   });
 });
+
+test("Shift+Tab upward never hides focus under the fixed nav", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/ekg");
+  await page.locator("footer a").last().focus();
+  const navBottom = await page.locator("[data-test=ekg-nav] .bar").evaluate((el) => el.getBoundingClientRect().bottom);
+  const hidden: string[] = [];
+  for (let i = 0; i < 14; i++) {
+    await page.keyboard.press("Shift+Tab");
+    await page.waitForTimeout(120);
+    const r = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement | null;
+      if (!el || el.closest("[data-test=ekg-nav]")) return null;
+      const b = el.getBoundingClientRect();
+      return { top: b.top, name: el.textContent?.trim().slice(0, 20) ?? el.tagName };
+    });
+    // 8px: the focus ring (3px outline + 3px offset) and a little air.
+    if (r && r.top - 8 < navBottom) hidden.push(`${r.name} @${Math.round(r.top)}`);
+  }
+  expect(hidden).toEqual([]);
+});

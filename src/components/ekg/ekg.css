@@ -266,3 +266,21 @@
 .ekg[data-scene="on"] [data-slot="hero"] {
   visibility: hidden;
 }
+
+/* Keyboard focus scrolls things into view below the fixed nav, ring included. */
+html:has(.ekg) {
+  scroll-padding-top: 104px;
+}
+
+/* Phones: no live blur over the moving 3D sky; near-opaque glass instead. */
+@media (max-width: 767px) {
+  .ekg[data-scene="on"] .ekg-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(255 255 255 / 0.86);
+  }
+  .ekg[data-scene="on"] .ekg-card.is-night,
+  .ekg[data-scene="on"] [data-ink="light"] .ekg-card {
+    background: rgb(8 30 36 / 0.86);
+  }
+}
