@@ -1,17 +1,23 @@
-import { placeholder } from "@/content/placeholder";
+"use client";
 
-// Rough positions (viewBox 0..800 x 0..520) of the communes inside a simplified Timiș outline.
+import { useRef } from "react";
+import { placeholder } from "@/content/placeholder";
+import { usePulseRoute } from "./usePulseRoute";
+
+// Stylized positions (viewBox 0..800 x 0..520), spread for legibility; not to scale.
 export const placeDots = [
-  { name: placeholder.places[0], x: 560, y: 300 },
-  { name: placeholder.places[1], x: 520, y: 360 },
-  { name: placeholder.places[2], x: 620, y: 250 },
+  { name: placeholder.places[0], x: 450, y: 250 },
+  { name: placeholder.places[1], x: 560, y: 370 },
+  { name: placeholder.places[2], x: 670, y: 190 },
 ];
 
 // A pulse (ECG) that turns into a route through the dots.
 export const routeD =
-  "M40 300 H150 l18 -40 l22 90 l20 -120 l18 70 H330 C420 300 470 330 520 360 C560 384 580 330 560 300 C545 278 590 262 620 250";
+  "M30 270 H130 l18 -40 l22 90 l20 -120 l18 70 H290 C360 270 390 250 450 250 C520 250 500 362 560 370 C620 378 630 250 670 190";
 
 export function Places() {
+  const svg = useRef<SVGSVGElement>(null);
+  usePulseRoute(svg);
   return (
     <section id="actiuni" className="screen" aria-labelledby="locuri-title">
       <div className="wrap grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
@@ -30,6 +36,7 @@ export function Places() {
           </ul>
         </div>
         <svg
+          ref={svg}
           data-test="route-map"
           viewBox="0 0 800 520"
           className="w-full"
@@ -48,16 +55,25 @@ export function Places() {
             d={routeD}
             fill="none"
             stroke="var(--m-accent)"
-            strokeWidth="4"
+            strokeWidth="5"
             strokeLinecap="round"
             strokeLinejoin="round"
             pathLength={1}
           />
           {placeDots.map((p) => (
-            <g key={p.name} data-test="route-dot">
+            <g key={p.name} data-test="route-dot" data-x={p.x} data-y={p.y}>
               <circle cx={p.x} cy={p.y} r="16" fill="var(--m-accent)" opacity="0.15" />
               <circle cx={p.x} cy={p.y} r="7" fill="var(--m-accent)" />
-              <text x={p.x + 18} y={p.y - 14} fontSize="20" fill="var(--m-ink)">
+              <text
+                x={p.x + 20}
+                y={p.y + 7}
+                fontSize="22"
+                fill="var(--m-ink)"
+                stroke="var(--m-surface)"
+                strokeWidth="8"
+                strokeLinejoin="round"
+                paintOrder="stroke"
+              >
                 {p.name}
               </text>
             </g>
