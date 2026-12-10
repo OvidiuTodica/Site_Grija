@@ -33,7 +33,11 @@ function useViewport() {
 /** The /ekg background: day sky, ECG road and the scroll camera. */
 export default function EkgScene({ onReady }: { onReady: () => void }) {
   const width = useViewport();
-  const lite = width < 768;
+  // Phones, in either orientation, get the light settings.
+  const lite = width < 768 || window.matchMedia("(pointer: coarse)").matches;
+  useEffect(() => {
+    document.querySelector("[data-test=ekg-bg]")?.setAttribute("data-quality", lite ? "lite" : "full");
+  }, [lite]);
   const [visible, setVisible] = useState(() => !document.hidden);
   useEffect(() => {
     const on = () => setVisible(!document.hidden);
@@ -55,6 +59,7 @@ export default function EkgScene({ onReady }: { onReady: () => void }) {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.05;
         scene.fog = new THREE.Fog("#ffd3bd", 18, 62);
+        if (process.env.NODE_ENV !== "production") (window as unknown as { __ekgGl?: unknown }).__ekgGl = gl.info;
       }}
     >
       <Sky blobs={lite ? 2 : 3} />

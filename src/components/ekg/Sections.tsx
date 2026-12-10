@@ -4,12 +4,29 @@ import { placeDots, routeD } from "@/components/modern/route";
 import { stops } from "./day";
 import { Rail } from "./Rail";
 
+/** Shown only without the 3D line: one heartbeat joining this section to the next. */
+function EcgDivider() {
+  return (
+    <svg data-test="ekg-divider" className="ekg-divider" viewBox="0 0 560 48" aria-hidden>
+      <path
+        d="M0 30 H220 l10 -8 l10 8 h12 l8 6 l12 -34 l12 40 l8 -12 h16 c10 0 14 -10 24 -10 s14 10 24 10 H560"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function Stop({ index, labelledBy, children }: { index: number; labelledBy: string; children: ReactNode }) {
   const s = stops[index];
   const style = { "--s1": s.sky[0], "--s2": s.sky[1], "--s3": s.sky[2] } as CSSProperties;
   return (
     <section id={s.id} data-stop={index} data-ink={s.ink} className="ekg-stop" style={style} aria-labelledby={labelledBy}>
       {children}
+      {index < stops.length - 1 && <EcgDivider />}
     </section>
   );
 }

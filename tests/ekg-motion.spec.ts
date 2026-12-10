@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 const prog = (page: import("@playwright/test").Page) =>
   page.locator(".ekg").evaluate((el) => parseFloat(el.getAttribute("data-progress") ?? "0"));
 const beatVar = (page: import("@playwright/test").Page) =>
-  page.locator(".ekg").evaluate((el) => (el as HTMLElement).style.getPropertyValue("--beat"));
+  page.locator("[data-test=beat-dot]").evaluate((el) => (el as HTMLElement).style.getPropertyValue("--beat"));
 
 test("progress rises with scroll", async ({ page }) => {
   await page.goto("/ekg");

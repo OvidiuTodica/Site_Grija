@@ -30,7 +30,6 @@
   display: flex;
   align-items: center;
   padding-block: clamp(110px, 14vh, 160px) clamp(64px, 10vh, 120px);
-  scroll-margin-top: 88px;
   background: linear-gradient(160deg, var(--s1), var(--s2) 55%, var(--s3));
 }
 .ekg[data-scene="on"] .ekg-stop {
@@ -274,6 +273,17 @@ html:has(.ekg) {
 
 /* Phones: no live blur over the moving 3D sky; near-opaque glass instead. */
 @media (max-width: 767px) {
+  .ekg[data-scene="on"] .ekg-nav .bar,
+  .ekg[data-scene="on"] .btn-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .ekg[data-scene="on"] .ekg-nav .bar {
+    background: rgb(255 255 255 / 0.9);
+  }
+  .ekg[data-scene="on"] .btn-glass {
+    background: rgb(255 255 255 / 0.82);
+  }
   .ekg[data-scene="on"] .ekg-card {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -283,4 +293,20 @@ html:has(.ekg) {
   .ekg[data-scene="on"] [data-ink="light"] .ekg-card {
     background: rgb(8 30 36 / 0.86);
   }
+}
+
+/* Static fallback: a small ECG trace stitches each section to the next. */
+.ekg-divider {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  width: min(560px, 80%);
+  height: 48px;
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+  color: var(--e-teal);
+}
+.ekg[data-scene="on"] .ekg-divider {
+  display: none;
 }

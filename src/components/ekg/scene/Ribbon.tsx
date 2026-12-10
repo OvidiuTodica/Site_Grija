@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { beat } from "../motion/progress";
+import { beat, progress } from "../motion/progress";
 
 type Props = {
   curve: THREE.CatmullRomCurve3;
@@ -62,17 +62,25 @@ export function Ribbon({ curve, headRef, lite }: Props) {
     return m;
   }, [lite]);
 
+  // R3F does not dispose objects passed in as props; free the old ones when they change.
+  useEffect(() => () => tube.dispose(), [tube]);
+  useEffect(() => () => material.dispose(), [material]);
+
   const mesh = useRef<THREE.Mesh>(null);
 
-  useFrame((state) => {
-    const t = state.clock.elapsedTime;
-    const b = beat(t % 1);
+  useFrame(() => {
+    const phase = progress.phase;
+    const b = beat(phase);
     const head = headRef.current ?? 0;
     // The pulse leaves the point in view and runs about 1.5 beats ahead in one second.
-    pulse.current.uHead.value = head + (t % 1) * 0.16;
+    pulse.current.uHead.value = head + phase * 0.16;
     pulse.current.uBeat.value = b;
     const m = mesh.current?.material as THREE.MeshPhysicalMaterial | undefined;
     if (m) m.emissiveIntensity = 0.1 + b * 0.55;
+    if (process.env.NODE_ENV !== "production") {
+      const w = window as unknown as { __ekgPhase?: { dom?: number; gl?: number } };
+      w.__ekgPhase = { ...w.__ekgPhase, gl: phase };
+    }
   });
 
   return (

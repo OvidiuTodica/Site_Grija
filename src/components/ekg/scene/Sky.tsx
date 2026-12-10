@@ -77,7 +77,6 @@ export function Sky({ blobs = 3 }: { blobs?: number }) {
   useFrame((state, delta) => {
     const u = mat.current?.uniforms;
     if (!u) return;
-    const t = state.clock.elapsedTime;
     const { index, mix } = dayPosition(progress.value, progress.stops);
     const next = Math.min(index + 1, palette.length - 1);
     const m = THREE.MathUtils.smoothstep(mix, 0.15, 0.85);
@@ -86,7 +85,7 @@ export function Sky({ blobs = 3 }: { blobs?: number }) {
     });
     const speed = 1 + Math.min(Math.abs(progress.velocity), 40) * 0.05;
     u.uTime.value += Math.min(delta, 0.1) * speed;
-    u.uBeat.value = beat(t % 1);
+    u.uBeat.value = beat(progress.phase);
     u.uAspect.value = size.width / Math.max(size.height, 1);
   });
 

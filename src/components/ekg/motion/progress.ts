@@ -7,6 +7,8 @@ export const progress = {
   velocity: 0,
   /** Page progress (0..1) at which each `.ekg-stop` reaches the top of the viewport. */
   stops: [] as number[],
+  /** Heartbeat phase 0..1 (60 bpm), from the one beat clock in EkgMotion. */
+  phase: 0,
 };
 
 /**
