@@ -1,0 +1,17 @@
+# Local-only files the Vercel CLI must not upload.
+.env*
+.next
+node_modules
+.playwright-mcp
+.impeccable-engine
+.impeccable
+.taste-skill
+test-results
+playwright-report
+
+# story source videos the site does not use (kept locally)
+public/story/film-720.mp4
+public/story/film-540.mp4
+public/story/test/clip-01-ceata.mp4
+public/story/test/clip-01-ceata-ekg.mp4
+public/story/test/clip-05-furtuna.mp4
