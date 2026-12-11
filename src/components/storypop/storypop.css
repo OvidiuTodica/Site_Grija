@@ -1,0 +1,549 @@
+/*
+ * The story with pop-ups. The story's own styles (poveste.css) are untouched;
+ * everything here is the header, the pop-up layer above the story and the
+ * plain end block.
+ */
+.sp {
+  --bg: #061624;
+  --surface: rgb(238 247 248 / 0.05);
+  --ink: #eef7f8;
+  --muted: #b3cad0;
+  --line: rgb(238 247 248 / 0.16);
+  --accent: #2ee6f5;
+  --accent-ink: #04202a;
+  --focus: #2ee6f5;
+  --radius: 1.25rem;
+  --spring: cubic-bezier(0.34, 1.5, 0.6, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* ---------- header ---------- */
+.sp-top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem clamp(1.25rem, 4vw, 3rem) 2rem;
+  background: linear-gradient(180deg, rgb(4 16 28 / 0.6) 0%, rgb(4 16 28 / 0) 100%);
+}
+.sp-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sp-brand svg {
+  width: 2rem;
+  height: 1.75rem;
+}
+.sp-brand b {
+  color: var(--accent);
+}
+.sp .beat {
+  stroke: var(--bg);
+}
+.sp-top-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sp-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(4 16 28 / 0.35);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+.sp-link:hover {
+  background: rgb(238 247 248 / 0.12);
+}
+.sp-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease), background 0.25s;
+}
+.sp-cta:hover {
+  background: #7af0fa;
+  transform: translateY(-2px);
+}
+.sp-cta:active {
+  transform: scale(0.97);
+}
+
+/* ---------- pop-up layer ---------- */
+.pops {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.pop-group {
+  position: absolute;
+  top: 50%;
+  right: clamp(1.25rem, 4vw, 4rem);
+  translate: 0 -50%;
+}
+.pop-group[data-side="right"] {
+  right: auto;
+  left: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* hidden: leaves fast, all together */
+.pop {
+  --d: calc(var(--k) * 300ms + 350ms);
+  position: relative;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+/* shown: pops in one after another, with a little overshoot */
+.pop-group[data-on] .pop {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s ease var(--d),
+    transform 0.8s var(--spring) var(--d),
+    visibility 0s linear var(--d);
+}
+
+/* parts shared by both looks */
+.pop-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+.pop-app {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 0.45rem;
+  background: #061624;
+}
+.pop-app svg {
+  width: 1.1rem;
+  height: 1rem;
+}
+.pop-app .beat {
+  stroke: #061624;
+}
+.pop-from {
+  flex: 1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.pop-time {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+.pop-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.pop-text {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.45;
+  color: var(--pop-muted);
+}
+.pop-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pop-chips li {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--pop-chip);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.pop-steps {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+.pop-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.pop-steps b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.75rem;
+}
+.pop-actions {
+  margin-top: 0.75rem;
+}
+.pop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease), filter 0.2s;
+}
+.pop-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+.pop-btn:active {
+  transform: scale(0.97);
+}
+.pop-btn-call {
+  background: #34c759;
+  color: #fff;
+}
+.pop-iban {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin-top: 0.5rem;
+}
+.pop-iban span {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pop-iban .copy {
+  margin: 0;
+  border-color: var(--pop-line);
+  color: inherit;
+}
+.pop-iban small {
+  width: 100%;
+  color: var(--pop-muted);
+}
+.pop-phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pop-phones a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+/* tiktok pop */
+.pop-tt {
+  display: flex;
+  align-items: stretch;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pop-tt-frame {
+  position: relative;
+  flex: none;
+  width: 5.6rem;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: #0a2131;
+}
+.pop-tt-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+.pop-tt:hover video {
+  transform: scale(1.04);
+}
+.pop-tt-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding-left: 0.15rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  font-size: 0.8rem;
+  translate: -50% -50%;
+}
+.pop-tt-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.pop-tt-text strong {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.pop-tt-text span {
+  color: var(--pop-accent-text);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* ---------- look 1: carduri (glass cards scattered over the scene) ---------- */
+.sp[data-skin="carduri"] {
+  --pop-muted: #c3d6db;
+  --pop-line: rgb(238 247 248 / 0.22);
+  --pop-chip: rgb(46 230 245 / 0.16);
+  --pop-accent-text: #2ee6f5;
+}
+.sp[data-skin="carduri"] .pop-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 1rem;
+  width: min(40rem, 46vw);
+}
+.sp[data-skin="carduri"] .pop:nth-child(even) {
+  margin-top: 2.75rem;
+}
+.sp[data-skin="carduri"] .pop {
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid rgb(238 247 248 / 0.18);
+  border-radius: 1.25rem;
+  background: rgb(6 22 36 / 0.6);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+  color: var(--ink);
+  transform: translateY(46px) scale(0.72);
+  transform-origin: 50% 100%;
+}
+.sp[data-skin="carduri"] .pop-group[data-on] .pop {
+  transform: none;
+}
+.sp[data-skin="carduri"] .pop-app,
+.sp[data-skin="carduri"] .pop-time {
+  display: none;
+}
+.sp[data-skin="carduri"] .pop-from {
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sp[data-skin="carduri"] .pop-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.sp[data-skin="carduri"] [data-kind="f230"],
+.sp[data-skin="carduri"] [data-kind="iban"] {
+  border-color: rgb(46 230 245 / 0.45);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35), 0 0 40px rgb(46 230 245 / 0.18);
+}
+.sp[data-skin="carduri"] [data-kind="f230"] .pop-title {
+  font-size: 1.6rem;
+}
+
+/* ---------- end block ---------- */
+.sp-end {
+  position: relative;
+  z-index: 6;
+  padding: 26vh clamp(1.25rem, 6vw, 6rem) 3rem;
+  background: linear-gradient(180deg, rgb(6 22 36 / 0) 0, var(--bg) 24vh);
+}
+.sp-end-in {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.sp-kicker {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.sp-end h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.sp-end-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.sp-end-grid > div {
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.sp-end h3 {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.sp-end p {
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+}
+.sp-mono {
+  color: var(--ink) !important;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.sp-end ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-end li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--ink);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.sp-foot {
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.sp-foot p {
+  margin: 0.2rem 0;
+}
+.sp-foot-solo {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 2rem clamp(1.25rem, 6vw, 6rem);
+  background: #030d16;
+}
+
+/* ---------- phones: pop-ups become a swipeable row at the bottom ---------- */
+@media (max-width: 760px) {
+  .sp-brand span {
+    display: none;
+  }
+  .pop-group,
+  .pop-group[data-side="right"],
+  .sp[data-skin] .pop-group {
+    top: auto;
+    right: 0;
+    bottom: 1rem;
+    left: 0;
+    translate: none;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 0.75rem;
+    width: auto;
+    padding: 0 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 1.25rem;
+    scrollbar-width: none;
+  }
+  .pop-group[data-on] {
+    pointer-events: auto;
+  }
+  .sp[data-skin] .pop {
+    flex: 0 0 80vw;
+    margin-top: 0 !important;
+    scroll-snap-align: start;
+  }
+  .sp[data-skin="carduri"] .pop-title {
+    font-size: 1.15rem;
+  }
+  .pop-tt-frame {
+    width: 4.2rem;
+  }
+  .sp-end-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop,
+  .pop-group[data-on] .pop {
+    transition: none;
+  }
+}
