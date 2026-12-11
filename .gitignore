@@ -39,6 +39,9 @@ Thumbs.db
 # story source videos not used by the site (kept locally, not shipped)
 /public/story/film-720.mp4
 /public/story/film-540.mp4
+/public/story/film-1080.mp4
+/public/story/film-tall.mp4
+/public/story/reframe/
 /public/story/test/clip-01-ceata.mp4
 /public/story/test/clip-01-ceata-ekg.mp4
 /public/story/test/clip-05-furtuna.mp4

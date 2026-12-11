@@ -21,16 +21,30 @@ export type Chapter = {
  * starting on the last frame of the one before, with a 6-frame blend at each
  * seam. It is served as still frames (12 per second, WebP) that are drawn on a
  * canvas, so nothing switches when a chapter changes and every scroll position
- * shows at once. Made with ffmpeg from the joined film:
- *   fps=12, scale=1280 (q62) → frames/d, scale=960 (q55) → frames/m
+ * shows at once. The joined 720p film was AI-upscaled to 1080p (Higgsfield,
+ * ByteDance upscaler, "aigc" preset; same 1128 frames, same timing), then cut
+ * into frames with ffmpeg (lanczos, libwebp compression_level 6):
+ *   fps=12, scale=1920 (q70) → frames/h, scale=1280 (q72) → frames/d,
+ *   scale=960 (q65) → frames/m
+ * The tall phone film is the 1080p film AI-reframed to 9:16 at 720×1280
+ * (Higgsfield reframe). It came back as four pieces (15 + 15 + 13 + 4 s), each
+ * one frame long; they were trimmed to 360/360/312/96 frames and joined with a
+ * 0.5 s crossfade at each seam (hiding a small jump in framing), so it keeps
+ * the 1128 frames and the timing of the wide film:
+ *   fps=12 (q68) → frames/p
  */
 export const film = {
   end: 47,
   fps: 12,
   count: 564,
-  /** 960px frames for phones (about 17 MB), 1280px elsewhere (about 26 MB) */
+  /** 720×1280 frames for upright phones and tablets (about 30 MB) */
+  tall: "/story/frames/p",
+  /** 960px frames for other small screens (about 25 MB) */
   small: "/story/frames/m",
-  large: "/story/frames/d",
+  /** 1280px frames for laptops and small desktops (about 37 MB) */
+  medium: "/story/frames/d",
+  /** 1920px frames for screens wider than 1440 device pixels (about 56 MB) */
+  large: "/story/frames/h",
 };
 
 export const chapters: Chapter[] = [

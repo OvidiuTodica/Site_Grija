@@ -163,12 +163,27 @@ function createSoftStops(lenis: Lenis, getStops: () => Stop[]) {
 }
 
 /**
+ * Upright phones and tablets get the tall 9:16 frames, so the whole scene
+ * fits the screen instead of a thin middle strip. Other small screens get the
+ * small wide frames. Bigger screens get the 1920px frames only when the canvas
+ * is wider than 1440 device pixels (where 1280px frames would be stretched)
+ * and the visitor has not asked to save data.
+ */
+function pickFrameSet() {
+  if (window.matchMedia("(orientation: portrait) and (max-width: 1024px)").matches) return film.tall;
+  if (window.matchMedia("(max-width: 760px)").matches) return film.small;
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  const devicePx = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
+  return devicePx > 1440 && !saveData ? film.large : film.medium;
+}
+
+/**
  * Ties the story film to the scroll: frames drawn on one canvas, the time
  * eased toward the scroll position, the words fading in and out around their
  * stop.
  */
 function scrubFrames(canvas: HTMLCanvasElement, getStops: () => Stop[]) {
-  const dir = window.matchMedia("(max-width: 760px)").matches ? film.small : film.large;
+  const dir = pickFrameSet();
   const player = createFramePlayer(
     canvas,
     { count: film.count, fps: film.fps, url: (i) => `${dir}/${String(i).padStart(4, "0")}.webp` },
