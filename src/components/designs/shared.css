@@ -1,0 +1,506 @@
+/*
+ * Shared structure for designs A and B. Each design sets the tokens:
+ * --bg --surface --ink --muted --line --accent --accent-ink --focus --radius
+ */
+
+.poveste .story-chapters {
+  position: relative;
+  z-index: 1;
+}
+
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+.da :focus-visible,
+.db :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- copy button ---------- */
+.copy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-left: 0.4rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, transform 0.15s;
+}
+.copy:hover {
+  border-color: var(--accent);
+}
+.copy:active {
+  transform: scale(0.96);
+}
+.copy[data-done] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------- clip dialog ---------- */
+.clip-dialog {
+  margin: auto;
+  width: min(92vw, 440px);
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  border-radius: 1.5rem;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+.clip-dialog::backdrop {
+  background: rgb(2 10 18 / 0.82);
+  backdrop-filter: blur(8px);
+}
+.clip-dialog[open] {
+  animation: clip-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes clip-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.94);
+  }
+}
+.clip-dialog-in {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  max-height: 92vh;
+}
+.clip-dialog video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.clip-dialog-bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 3.5rem 1.1rem 4.2rem;
+  background: linear-gradient(0deg, rgb(0 0 0 / 0.75), transparent);
+  pointer-events: none;
+}
+.clip-dialog-bar p {
+  display: grid;
+  margin: 0;
+  font-size: 0.95rem;
+}
+.clip-dialog-bar a {
+  flex: none;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  pointer-events: auto;
+}
+.clip-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- Formular 230 page (structure) ---------- */
+.f-wrap {
+  width: min(100% - 2 * clamp(1.25rem, 5vw, 4rem), 72rem);
+  margin-inline: auto;
+}
+.f-hero {
+  display: flex;
+  align-items: center;
+  min-height: 92vh;
+  padding: 7rem 0 4rem;
+}
+.f-kicker {
+  margin: 0 0 1.25rem;
+  color: var(--accent-text, var(--accent));
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.f-title {
+  max-width: 15ch;
+  margin: 0 0 1.5rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.8rem, 7vw, 6.2rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.f-title em {
+  font-style: normal;
+  color: var(--accent-text, var(--accent));
+}
+.f-lead {
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+}
+.f-deadline {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0 0 2rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+}
+.f-deadline span {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.f-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.f-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s, filter 0.2s;
+}
+.f-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+.f-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.f-btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.f-facts {
+  padding: 4rem 0;
+}
+.f-facts-in {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.f-facts-in > div {
+  display: grid;
+  gap: 0.5rem;
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.f-facts strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent-text, var(--accent));
+}
+.f-facts span {
+  color: var(--muted);
+}
+
+.f-ways,
+.f-data,
+.f-sheet-sec,
+.f-faq {
+  padding: clamp(4rem, 10vh, 7rem) 0;
+}
+.f-h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.f-muted {
+  max-width: 32rem;
+  color: var(--muted);
+}
+.f-ways-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.f-ways-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform 0.25s;
+}
+.f-ways-list li:hover {
+  transform: translateY(-2px);
+}
+.f-ways-list h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.f-ways-list p {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+}
+.f-ways-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-text, var(--accent));
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.f-num {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+}
+
+.f-data-in,
+.f-sheet-in {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.f-fields {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+.f-fields > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.f-fields dt {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.f-fields dd {
+  grid-column: 1;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.f-fields .copy {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+/* the drawn form */
+.f-sheet {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 0.5rem;
+  background: #fbfaf6;
+  color: #1d2a30;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.25);
+  font-size: 0.92rem;
+  rotate: -1.2deg;
+}
+.f-sheet-head {
+  margin: 0 0 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.f-sheet-block {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border: 1px solid #c9cfd2;
+}
+.f-sheet-block > p {
+  margin: 0;
+  font-weight: 700;
+}
+.f-sheet-block i {
+  display: block;
+  height: 0.7rem;
+  border-bottom: 1px dashed #b8c0c4;
+}
+.f-sheet-block i.short {
+  width: 55%;
+}
+.f-sheet-row {
+  --hl: 1;
+  position: relative;
+  padding: 0.55rem 0.75rem 0.55rem 2.6rem;
+  border-radius: 0.35rem;
+  background: rgb(18 181 196 / calc(var(--hl) * 0.16));
+  box-shadow: inset 0 0 0 calc(var(--hl) * 1.5px) rgb(18 181 196 / 0.8);
+  overflow-wrap: anywhere;
+}
+.f-sheet-row::before {
+  content: attr(data-pin);
+  position: absolute;
+  left: 0.6rem;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #12b5c4;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  transform: translateY(-50%) scale(var(--hl));
+}
+.f-sheet-row span {
+  color: #61717a;
+  margin-right: 0.35rem;
+}
+.f-sheet-row .tick {
+  color: #0a8a97;
+}
+.f-sheet-sign {
+  width: 45%;
+  margin-left: auto;
+  padding-top: 1.5rem;
+  border-bottom: 1px solid #1d2a30;
+  color: #61717a;
+  font-size: 0.8rem;
+}
+
+.f-faq-list {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 48rem;
+  margin-top: 2rem;
+}
+.f-faq details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.f-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 1rem 1.4rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.f-faq summary::-webkit-details-marker {
+  display: none;
+}
+.f-faq summary::after {
+  content: "+";
+  color: var(--accent-text, var(--accent));
+  font-size: 1.5rem;
+  transition: rotate 0.3s;
+}
+.f-faq details[open] summary::after {
+  rotate: 45deg;
+}
+.f-faq details p {
+  margin: 0;
+  padding: 0 1.4rem 1.25rem;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .f-facts-in,
+  .f-ways-list,
+  .f-data-in,
+  .f-sheet-in {
+    grid-template-columns: 1fr;
+  }
+  .f-hero {
+    min-height: auto;
+    padding-top: 6.5rem;
+  }
+  .f-sheet {
+    rotate: 0deg;
+  }
+  .f-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip-dialog[open] {
+    animation: none;
+  }
+}

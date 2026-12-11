@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Grijă pentru Viață — design",
-  description: "Variante de design pentru pagina principală.",
+  title: "Grijă pentru Viață Timiș",
+  description: "Asociația Grijă pentru Viață Timiș: prevenție și sprijin medical pentru satele din Timiș.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

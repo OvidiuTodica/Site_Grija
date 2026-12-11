@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const routes = ["/clasic", "/modern", "/ekg"];
+const routes = ["/", "/formular-230"];
 const widths = [390, 1440];
 
 for (const route of routes) {
@@ -15,30 +15,21 @@ for (const route of routes) {
       });
 
       test("no horizontal overflow", async ({ page }) => {
-        await page.goto(route);
-        await page.waitForLoadState("networkidle");
-        const fits = await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        );
+        await page.goto(route, { waitUntil: "load" });
+        const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
         expect(fits).toBe(true);
       });
 
       test("no horizontal overflow after scrolling to the bottom", async ({ page }) => {
-        await page.goto(route);
-        await page.waitForLoadState("networkidle");
+        await page.goto(route, { waitUntil: "load" });
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
         await page.waitForTimeout(500);
-        const fits = await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        );
+        const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
         expect(fits).toBe(true);
       });
 
       test("h1 visible without JS", async ({ browser }) => {
-        const context = await browser.newContext({
-          javaScriptEnabled: false,
-          viewport: { width, height: 900 },
-        });
+        const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height: 900 } });
         const page = await context.newPage();
         const res = await page.goto(route);
         expect(res?.status()).toBe(200);
@@ -48,3 +39,23 @@ for (const route of routes) {
     });
   }
 }
+
+test.describe("homepage pop-ups", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("the first chapter's pop-ups show at the start and are gone at the end", async ({ page }) => {
+    await page.goto("/", { waitUntil: "load" });
+    await expect(page.locator('[data-pop-group="0"]')).toHaveAttribute("data-on", "");
+    await page.locator("#contact").scrollIntoViewIfNeeded();
+    await expect(page.locator("[data-pop-group][data-on]")).toHaveCount(0);
+  });
+
+  test("donation details work without JS", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.locator("#contact")).toContainText("RO89 BTRL RONC RT0D G445 3301");
+    await expect(page.locator('#contact a[href^="tel:"]').first()).toBeVisible();
+    await context.close();
+  });
+});
