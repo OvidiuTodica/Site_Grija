@@ -15,6 +15,7 @@ import {
   Stethoscope,
   TestTubes,
   Users,
+  type LucideIcon,
 } from "lucide-react";
 import { CopyButton } from "@/components/designs/ui";
 import { faq230, groupIban, org, principles, tel, tiktoks } from "@/components/designs/data";
@@ -24,7 +25,7 @@ import { Clip } from "./Clip";
 export type Widget = { id: string; size: "s" | "w"; node: React.ReactNode };
 export type WidgetGroup = { chapter: number; widgets: Widget[] };
 
-function Eyebrow({ icon: Icon, children }: { icon: typeof Phone; children: React.ReactNode }) {
+function Eyebrow({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
   return (
     <p className="gw-eye">
       <span className="gw-ico" aria-hidden="true">

@@ -6,6 +6,7 @@ import { FileText, HandHeart, Phone } from "lucide-react";
 import { CopyButton } from "@/components/designs/ui";
 import { groupIban, org, tel } from "@/components/designs/data";
 import { chapters } from "@/components/poveste/chapters";
+import { restLine } from "@/components/poveste/StoryMotion";
 import { widgetGroups } from "./widgets";
 import "./glass.css";
 
@@ -13,8 +14,6 @@ const REST = 0.1;
 const SPAN = 0.32;
 const GO = 1300;
 const COME = 700;
-const phoneQuery = "(max-width: 760px)";
-
 /** The floating glass dock: where you are in the story, and the three ways to help. */
 function Dock() {
   const [give, setGive] = useState(false);
@@ -85,7 +84,8 @@ function Dock() {
  * the scene one after another; scroll on and they fly past the camera. The
  * pointer tilts them and moves the light on their edges. A glass dock keeps
  * the story's progress and the ways to help on screen the whole time.
- * Phones: the widgets become a swipeable cover-flow row above the dock.
+ * Phones (≤760px) hide this bento: there the same widgets sit in the page
+ * under each chapter's words (InlineDetails). The dock stays.
  */
 export function GlassLayer() {
   const root = useRef<HTMLDivElement>(null);
@@ -104,18 +104,17 @@ export function GlassLayer() {
     const canvas = story.querySelector<HTMLCanvasElement>(".film");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const fine = window.matchMedia("(pointer: fine)");
-    const phone = window.matchMedia(phoneQuery);
 
     // each widget turns toward the middle of the screen: together they curve around you
     const curve = (grid: HTMLElement) => {
       const W = window.innerWidth;
-      const gl = grid.getBoundingClientRect().left - (phone.matches ? grid.scrollLeft : 0);
+      const gl = grid.getBoundingClientRect().left;
       grid.querySelectorAll<HTMLElement>(".gw").forEach((w) => {
         const cx = gl + w.offsetLeft + w.offsetWidth / 2;
         const off = (cx - W / 2) / W;
-        const ry = phone.matches ? -off * 55 : -off * 34;
+        const ry = -off * 34;
         w.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
-        w.style.setProperty("--tz", `${(-Math.abs(off) * (phone.matches ? 160 : 60)).toFixed(1)}px`);
+        w.style.setProperty("--tz", `${(-Math.abs(off) * 60).toFixed(1)}px`);
       });
     };
     const layout = () => grids.forEach(curve);
@@ -153,7 +152,7 @@ export function GlassLayer() {
       }
 
       groups.forEach((g) => {
-        const c = Number(g.dataset.chapter);
+        const c = Number(g.dataset.forChapter);
         if (still) {
           g.toggleAttribute("data-on", !pastEnd && Number(story.dataset.active ?? 0) === c);
           g.style.setProperty("--fly", "0");
@@ -164,7 +163,7 @@ export function GlassLayer() {
         if (!card) return;
         const r = card.getBoundingClientRect();
         // the opening rests at the top of the page, not where its words are centred
-        const d = c === 0 ? -window.scrollY / H : (r.top + r.height / 2 - H / 2) / H;
+        const d = c === 0 ? -window.scrollY / H : (r.top + r.height / 2 - H * restLine()) / H;
         const a = Math.min(1, Math.max(0, (Math.abs(d) - REST * 0.6) / SPAN));
         const e = a * a;
         g.style.setProperty("--fly", (d > 0 ? -COME * e : GO * e).toFixed(1));
@@ -221,25 +220,14 @@ export function GlassLayer() {
           key={g.chapter}
           className="gc"
           data-group={gi}
-          data-chapter={g.chapter}
+          // not data-chapter: StoryMotion turns every [data-chapter] into a film stop
+          data-for-chapter={g.chapter}
           data-side={chapters[g.chapter]?.side ?? "left"}
           aria-label={`Detalii: ${chapters[g.chapter]?.kicker ?? ""}`}
         >
-          {/* data-lenis-prevent: on phones this row is swiped sideways, not the page */}
-          <div className="gc-grid" data-lenis-prevent>
+          <div className="gc-grid">
             {g.widgets.map((w, k) => (
-              <article
-                key={w.id}
-                className="gw"
-                data-size={w.size}
-                style={{ "--k": k } as React.CSSProperties}
-                onClick={(e) => {
-                  // phones: tap a widget to see all of it
-                  if (!window.matchMedia(phoneQuery).matches) return;
-                  if ((e.target as HTMLElement).closest("a, button, summary")) return;
-                  e.currentTarget.toggleAttribute("data-open");
-                }}
-              >
+              <article key={w.id} className="gw" data-size={w.size} style={{ "--k": k } as React.CSSProperties}>
                 {w.node}
               </article>
             ))}
