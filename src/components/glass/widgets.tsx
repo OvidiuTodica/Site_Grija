@@ -214,7 +214,7 @@ export const widgetGroups: WidgetGroup[] = [
             </span>
             <span>
               <b className="gw-b">Fără drum până la oraș</b>
-              <span className="gw-p">Analizele și consultul vin în căminul cultural din sat.</span>
+              <span className="gw-p">Analizele și consultul vin în localitatea ta.</span>
             </span>
           </div>
         ),
