@@ -5,8 +5,7 @@ import "./storypop.css";
 import { StoryHero } from "@/components/designs/StoryHero";
 import { CopyButton, LogoMark } from "@/components/designs/ui";
 import { groupIban, org, tel } from "@/components/designs/data";
-import { PopLayer } from "./pops";
-import { PopMotion } from "./PopMotion";
+import { GlassLayer } from "@/components/glass/GlassLayer";
 
 const display = Fraunces({ subsets: ["latin", "latin-ext"], axes: ["opsz", "SOFT"], variable: "--font-display" });
 const body = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-body" });
@@ -35,20 +34,20 @@ export function TopBar() {
 }
 
 /**
- * The scroll story with its details popping up over it, chapter by chapter.
- * The story itself (film, stills, words, stops) is untouched; the pop-ups sit
- * in a layer above it as glass cards (the "carduri" look the owner chose).
+ * The scroll story with its details over it, chapter by chapter. The story
+ * itself (film, stills, words, stops) is untouched; the details sit in a layer
+ * above it as liquid-glass widgets, with a glass dock (chosen 2026-12-14).
  */
 export function StoryPopPage() {
   return (
-    <div className={`sp ${fontClasses}`} data-skin="carduri">
+    <div className={`sp ${fontClasses}`} data-skin="glass">
       <a className="skip" href="#contact">
         Sari la contact și donații
       </a>
       <TopBar />
       <main>
         <StoryHero />
-        <PopLayer />
+        <GlassLayer />
 
         {/* the end: plain HTML, works with no film, no motion and no WebGL */}
         <section id="contact" className="sp-end" data-story-end>
@@ -93,7 +92,6 @@ export function StoryPopPage() {
           </div>
         </section>
       </main>
-      <PopMotion />
     </div>
   );
 }

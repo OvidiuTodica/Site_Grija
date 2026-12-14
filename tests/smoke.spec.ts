@@ -40,14 +40,23 @@ for (const route of routes) {
   }
 }
 
-test.describe("homepage pop-ups", () => {
+test.describe("homepage glass widgets", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("the first chapter's pop-ups show at the start and are gone at the end", async ({ page }) => {
+  test("the first chapter's widgets show at the start and are gone at the end", async ({ page }) => {
     await page.goto("/", { waitUntil: "load" });
-    await expect(page.locator('[data-pop-group="0"]')).toHaveAttribute("data-on", "");
+    await expect(page.locator('.gc[data-chapter="0"]')).toHaveAttribute("data-on", "");
     await page.locator("#contact").scrollIntoViewIfNeeded();
-    await expect(page.locator("[data-pop-group][data-on]")).toHaveCount(0);
+    await expect(page.locator(".gc[data-on]")).toHaveCount(0);
+  });
+
+  test("the dock offers call, 230 and donate", async ({ page }) => {
+    await page.goto("/", { waitUntil: "load" });
+    const dock = page.locator("nav.gd");
+    await expect(dock.locator('a[href^="tel:"]')).toBeVisible();
+    await expect(dock.locator('a[href="/formular-230"]')).toBeVisible();
+    await dock.getByRole("button", { name: "Donează" }).click();
+    await expect(page.locator("#gd-give")).toContainText("RO89 BTRL RONC RT0D G445 3301");
   });
 
   test("donation details work without JS", async ({ browser }) => {
