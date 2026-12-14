@@ -8,7 +8,14 @@ import { StoryMotion } from "@/components/poveste/StoryMotion";
  * scrub. Only the header and the closing "help" block are left out, because
  * each design brings its own. Nothing here changes the background.
  */
-export function StoryHero({ className = "" }: { className?: string }) {
+export function StoryHero({
+  className = "",
+  after,
+}: {
+  className?: string;
+  /** optional content under a chapter's words, inside its section */
+  after?: (chapter: number) => React.ReactNode;
+}) {
   return (
     <div className={`poveste ${className}`} data-active="0">
       <StoryMotion />
@@ -43,6 +50,7 @@ export function StoryHero({ className = "" }: { className?: string }) {
               <p className="lead">{c.text}</p>
               {i === 0 && <p className="hint">Derulează ca să vezi povestea</p>}
             </div>
+            {after?.(i)}
             <p className="sr-only">{c.alt}</p>
           </section>
         ))}

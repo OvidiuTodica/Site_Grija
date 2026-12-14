@@ -356,7 +356,8 @@ a.gw-meta:hover {
   stroke-dashoffset: 340;
   filter: drop-shadow(0 0 6px rgb(92 240 251 / 0.7));
 }
-.gc[data-on] .gw-pulse path {
+.gc[data-on] .gw-pulse path,
+[data-group][data-on] .gw-pulse path {
   animation: g-beat 2.4s ease-in-out 0.8s infinite;
 }
 @keyframes g-beat {
@@ -386,7 +387,8 @@ a.gw-meta:hover {
   background: linear-gradient(140deg, #5cf0fb, #3bb3f2);
   color: #03222a;
 }
-.gc[data-on] .gw-call-ring::after {
+.gc[data-on] .gw-call-ring::after,
+[data-group][data-on] .gw-call-ring::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -725,8 +727,8 @@ a.gw-meta:hover {
   .gw {
     transition: none;
   }
-  .gc[data-on] .gw-pulse path,
-  .gc[data-on] .gw-call-ring::after {
+  [data-group][data-on] .gw-pulse path,
+  [data-group][data-on] .gw-call-ring::after {
     animation: none;
     stroke-dashoffset: 0;
   }
@@ -741,68 +743,20 @@ a.gw-meta:hover {
   }
 }
 
-/* ---------- phones: a cover-flow row above the dock ---------- */
+/* ---------- phone-only parts, hidden on bigger screens ---------- */
+.gi {
+  display: none;
+}
+
+/* ---------- phones: widget type and the dock ---------- */
 @media (max-width: 760px) {
-  .gc-grid {
-    top: auto;
-    right: 0;
-    bottom: 5.4rem;
-    left: 0;
-    display: flex;
-    align-items: flex-end;
-    gap: 0.7rem;
-    padding: 2.5rem 1.25rem 0.4rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1.25rem;
-    scrollbar-width: none;
-    translate: none;
-    perspective: 700px;
-  }
-  .gc[data-side="right"] .gc-grid {
-    left: 0;
-  }
-  .gc[data-on] .gc-grid {
-    pointer-events: auto;
-  }
-  .gc-grid::-webkit-scrollbar {
-    display: none;
-  }
-  .gw {
-    flex: 0 0 74vw;
-    max-height: 11.5rem;
-    scroll-snap-align: start;
-    -webkit-mask: linear-gradient(180deg, #000 72%, transparent);
-    mask: linear-gradient(180deg, #000 72%, transparent);
-  }
-  .gw[data-size="w"] {
-    flex-basis: 82vw;
-  }
-  .gw:has(.gw-btn) {
-    -webkit-mask: none;
-    mask: none;
-  }
-  .gw[data-open] {
-    max-height: 60vh;
-    -webkit-mask: none;
-    mask: none;
-  }
-  .gw:has(.gw-clip) {
-    flex-basis: 9.5rem;
-    -webkit-mask: none;
-    mask: none;
-  }
-  .gw-clip {
-    aspect-ratio: 9 / 16;
-    max-height: 11.5rem;
-  }
   .gw-h {
     font-size: 1.15rem;
   }
   .gw-num {
     font-size: 2.8rem;
   }
-  /* keep the 230 button inside the short card; the FAQ stays on /formular-230 */
+  /* keep the 230 button inside a short card; the FAQ stays on /formular-230 */
   .gw-faq {
     display: none;
   }
@@ -834,5 +788,101 @@ a.gw-meta:hover {
   .gd-give {
     right: -0.1rem;
     width: calc(100vw - 1.5rem);
+  }
+}
+
+/* ---------- phones: the details scroll in the page, under each chapter ---------- */
+@media (max-width: 760px) {
+  .gc {
+    display: none;
+  }
+  .poveste .chapter:has(.gi) {
+    flex-direction: column;
+    min-height: 0;
+    /* after the details, the scroll for the camera move to the next scene */
+    padding-bottom: max(45vh, calc(var(--travel, 0) * 11vh));
+  }
+  .gi {
+    --g-tint: rgb(12 24 32 / 0.5);
+    --g-sheen: rgb(255 255 255 / 0.16);
+    --g-ink: #f4fafb;
+    --g-muted: rgb(232 244 246 / 0.78);
+    --g-accent: #5cf0fb;
+    --g-r: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    color: var(--g-ink);
+    text-shadow: none;
+  }
+  .gi-head {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.25rem;
+    color: var(--g-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .gi-head::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgb(92 240 251 / 0.5), transparent);
+  }
+  .gi .gw {
+    grid-column: 1 / -1;
+    padding: 1.15rem 1.15rem 1.25rem;
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+  /* a TikTok sits beside the small card before it */
+  .gi .gw:has(.gw-clip) {
+    grid-column: span 1;
+    padding: 0;
+  }
+  .gi .gw[data-size="s"]:has(+ .gw .gw-clip) {
+    grid-column: span 1;
+  }
+  .gi .gw-clip {
+    aspect-ratio: 9 / 15;
+    height: 100%;
+  }
+  .gi .gw-faq {
+    display: block;
+  }
+  /* each card tilts up out of the page as it scrolls in, and away as it leaves */
+  @supports (animation-timeline: view()) {
+    .gi .gw {
+      transform-origin: 50% 100%;
+      animation: gi-tilt linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes gi-tilt {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 70px, -160px) rotateX(38deg);
+  }
+  32%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0.2;
+    transform: perspective(900px) translate3d(0, -30px, -120px) rotateX(-24deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gi .gw {
+    animation: none;
   }
 }

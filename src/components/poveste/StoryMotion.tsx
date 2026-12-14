@@ -27,21 +27,38 @@ const QUIET = 250;
 type Stop = { y: number; t: number; card: HTMLElement | null };
 
 /**
+ * Where a chapter's words rest on screen (share of the screen height, at
+ * their middle). Phones rest them a little higher, so the first of the
+ * details under them already shows.
+ */
+export function restLine() {
+  return window.matchMedia("(max-width: 760px)").matches ? 0.4 : 0.5;
+}
+
+/**
  * A stop for every chapter: the scroll position where its words are centred
- * on screen, and the film time of its resting scene. The help block gets one
- * last stop. Measured from the layout, so it follows resizes.
+ * on screen, and the film time of its resting scene. Content in a chapter
+ * marked data-hold-end (and shown) keeps the scene still until its end is on
+ * screen. The help block gets one last stop. Measured from the layout, so it
+ * follows resizes.
  */
 function measureStops(root: HTMLElement, sections: HTMLElement[]): Stop[] {
   const vh = window.innerHeight;
   const max = document.documentElement.scrollHeight - vh;
-  const stops: Stop[] = sections.map((el, i) => {
+  const stops: Stop[] = sections.flatMap((el, i) => {
     const card = el.querySelector<HTMLElement>("[data-card]");
+    const t = story[i]?.at ?? 0;
     let y = 0;
     if (i > 0 && card) {
       const r = card.getBoundingClientRect();
-      y = r.top + window.scrollY + r.height / 2 - vh / 2;
+      y = r.top + window.scrollY + r.height / 2 - vh * restLine();
     }
-    return { y, t: story[i]?.at ?? 0, card };
+    const out: Stop[] = [{ y, t, card }];
+    const hold = el.querySelector<HTMLElement>("[data-hold-end]");
+    if (hold && hold.getClientRects().length) {
+      out.push({ y: hold.getBoundingClientRect().bottom + window.scrollY - vh * 0.8, t, card: null });
+    }
+    return out;
   });
   const help = root.querySelector<HTMLElement>(".help-in");
   if (help) {
@@ -233,7 +250,8 @@ export function StoryMotion() {
   useGSAP(() => {
     const root = document.querySelector<HTMLElement>(".poveste");
     if (!root) return;
-    const sections = gsap.utils.toArray<HTMLElement>("[data-chapter]");
+    // only the story's own chapters; anything else marked data-chapter would add film stops
+    const sections = gsap.utils.toArray<HTMLElement>("[data-chapter]", root);
 
     sections.forEach((el, i) => {
       ScrollTrigger.create({
@@ -253,6 +271,10 @@ export function StoryMotion() {
         stops = measureStops(root, sections);
       };
       ScrollTrigger.addEventListener("refresh", remeasure);
+      // the words and anything under them settle late (fonts, cards): measure again
+      // whenever the page's height changes, which ScrollTrigger skips on phones
+      const ro = new ResizeObserver(remeasure);
+      ro.observe(document.body);
 
       const softStops: { check: (d: { deltaY: number; event: WheelEvent | TouchEvent }) => boolean } = {
         check: () => true,
@@ -280,6 +302,7 @@ export function StoryMotion() {
         stopFilm();
         stopper.dispose();
         ScrollTrigger.removeEventListener("refresh", remeasure);
+        ro.disconnect();
         gsap.ticker.remove(raf);
         lenis.destroy();
       };

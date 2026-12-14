@@ -6,6 +6,7 @@ import { StoryHero } from "@/components/designs/StoryHero";
 import { CopyButton, LogoMark } from "@/components/designs/ui";
 import { groupIban, org, tel } from "@/components/designs/data";
 import { GlassLayer } from "@/components/glass/GlassLayer";
+import { InlineDetails } from "@/components/glass/InlineDetails";
 
 const display = Fraunces({ subsets: ["latin", "latin-ext"], axes: ["opsz", "SOFT"], variable: "--font-display" });
 const body = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-body" });
@@ -46,7 +47,8 @@ export function StoryPopPage() {
       </a>
       <TopBar />
       <main>
-        <StoryHero />
+        {/* phones: the details in the page under each chapter; bigger screens: the glass bento */}
+        <StoryHero after={(i) => <InlineDetails chapter={i} />} />
         <GlassLayer />
 
         {/* the end: plain HTML, works with no film, no motion and no WebGL */}

@@ -45,7 +45,7 @@ test.describe("homepage glass widgets", () => {
 
   test("the first chapter's widgets show at the start and are gone at the end", async ({ page }) => {
     await page.goto("/", { waitUntil: "load" });
-    await expect(page.locator('.gc[data-chapter="0"]')).toHaveAttribute("data-on", "");
+    await expect(page.locator('.gc[data-for-chapter="0"]')).toHaveAttribute("data-on", "");
     await page.locator("#contact").scrollIntoViewIfNeeded();
     await expect(page.locator(".gc[data-on]")).toHaveCount(0);
   });
@@ -59,6 +59,15 @@ test.describe("homepage glass widgets", () => {
     await expect(page.locator("#gd-give")).toContainText("RO89 BTRL RONC RT0D G445 3301");
   });
 
+  test("the film stays on its last scene down to the end of the page", async ({ page }) => {
+    // regression: elements outside the story marked data-chapter became extra film stops,
+    // so scrolling past the last chapter played the film back to its first frame
+    await page.goto("/", { waitUntil: "load" });
+    const stops = await page.evaluate(() => document.querySelectorAll(".poveste [data-chapter]").length);
+    const all = await page.evaluate(() => document.querySelectorAll("[data-chapter]").length);
+    expect(all).toBe(stops);
+  });
+
   test("donation details work without JS", async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
@@ -66,5 +75,26 @@ test.describe("homepage glass widgets", () => {
     await expect(page.locator("#contact")).toContainText("RO89 BTRL RONC RT0D G445 3301");
     await expect(page.locator('#contact a[href^="tel:"]').first()).toBeVisible();
     await context.close();
+  });
+});
+
+test.describe("homepage on phones: details in the page", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("each chapter's details sit under its words, and the floating bento is hidden", async ({ page }) => {
+    await page.goto("/", { waitUntil: "load" });
+    await expect(page.locator(".poveste .chapter .gi")).toHaveCount(5);
+    await expect(page.locator(".gc").first()).toBeHidden();
+    const details = page.locator("#satul .gi");
+    await details.scrollIntoViewIfNeeded();
+    await expect(details).toBeVisible();
+    await expect(details.locator(".gw")).toHaveCount(4);
+    await expect(page.locator("#noapte .gi")).toContainText("RO89 BTRL RONC RT0D G445 3301");
+  });
+
+  test("nothing scrolls sideways", async ({ page }) => {
+    await page.goto("/", { waitUntil: "load" });
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width).toBeLessThanOrEqual(390);
   });
 });

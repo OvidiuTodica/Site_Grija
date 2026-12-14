@@ -24,6 +24,7 @@ export function Clip({ clip }: { clip: ClipT }) {
         v.play().catch(() => {});
       } else v.pause();
     };
+    sync();
     const mo = new MutationObserver(sync);
     mo.observe(group, { attributes: true, attributeFilter: ["data-on"] });
     return () => mo.disconnect();
