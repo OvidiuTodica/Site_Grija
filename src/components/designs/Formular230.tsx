@@ -1,4 +1,5 @@
 import { CopyButton } from "./ui";
+import { F230Frame } from "./F230Frame";
 import { faq230, groupIban, org, tel } from "./data";
 
 /** Content of the Formular 230 page; each design styles it under its own root class. */
@@ -19,11 +20,11 @@ export function Formular230() {
             <span>Termen</span> {org.deadline230}, pentru veniturile din 2026
           </p>
           <div className="f-actions">
-            <a className="f-btn" href="#date">
-              Copiază datele noastre
+            <a className="f-btn" href="#online">
+              Completează online
             </a>
-            <a className="f-btn f-btn-ghost" href="#cum">
-              Vezi cele 3 variante
+            <a className="f-btn f-btn-ghost" href="#date">
+              Copiază datele noastre
             </a>
           </div>
         </div>
@@ -46,9 +47,27 @@ export function Formular230() {
         </div>
       </section>
 
+      <section id="online" className="f-online">
+        <div className="f-wrap">
+          <div className="f-online-head">
+            <div>
+              <h2 className="f-h2">Completează și semnează online</h2>
+              <p className="f-muted">
+                Scrii datele tale, semnezi cu degetul sau cu mouse-ul și apeși „Trimite”. Formularul ajunge la noi, iar
+                noi îl depunem la ANAF. Durează cam trei minute.
+              </p>
+            </div>
+            <a className="f-btn f-online-open" href={org.f230Url} target="_blank" rel="noreferrer">
+              Deschide formularul pe tot ecranul
+            </a>
+          </div>
+          <F230Frame src={org.f230Url} />
+        </div>
+      </section>
+
       <section id="cum" className="f-ways">
         <div className="f-wrap">
-          <h2 className="f-h2">Trei feluri în care îl poți depune</h2>
+          <h2 className="f-h2">Sau depune-l altfel</h2>
           <ol className="f-ways-list">
             <li data-pop>
               <span className="f-num">1</span>

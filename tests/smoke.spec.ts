@@ -98,3 +98,21 @@ test.describe("homepage on phones: details in the page", () => {
     expect(width).toBeLessThanOrEqual(390);
   });
 });
+
+test.describe("formular 230 online", () => {
+  const f230 = "https://formular230.ro/asociatia-grija-pentru-viata-timis";
+
+  test("wide screens show the formular230.ro form in the page", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/formular-230", { waitUntil: "load" });
+    await expect(page.locator(`#online iframe[src="${f230}"]`)).toHaveCount(1);
+    await expect(page.locator(`#online a.f-online-open[href="${f230}"]`)).toBeVisible();
+  });
+
+  test("phones get only the open button, no frame", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/formular-230", { waitUntil: "load" });
+    await expect(page.locator(`#online a.f-online-open[href="${f230}"]`)).toBeVisible();
+    await expect(page.locator("#online iframe")).toHaveCount(0);
+  });
+});

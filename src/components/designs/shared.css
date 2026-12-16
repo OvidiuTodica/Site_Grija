@@ -253,11 +253,50 @@
   color: var(--muted);
 }
 
+.f-online,
 .f-ways,
 .f-data,
 .f-sheet-sec,
 .f-faq {
   padding: clamp(4rem, 10vh, 7rem) 0;
+}
+
+/* online form from formular230.ro */
+.f-online-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-bottom: 2rem;
+}
+.f-online-head .f-muted {
+  margin: 0;
+}
+.f-online-open {
+  flex-shrink: 0;
+}
+.f-online-frame {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.3);
+}
+.f-online-frame iframe {
+  display: block;
+  width: 100%;
+  height: clamp(40rem, 82vh, 58rem);
+  border: 0;
+}
+.f-online-note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.f-online-note a {
+  color: var(--accent-text, var(--accent));
+  font-weight: 700;
+  text-underline-offset: 3px;
 }
 .f-h2 {
   margin: 0 0 1rem;
@@ -492,6 +531,10 @@
   }
   .f-sheet {
     rotate: 0deg;
+  }
+  /* phones: no frame (F230Frame skips it), just the open button */
+  .f-online-head {
+    margin-bottom: 0;
   }
   .f-btn {
     width: 100%;
