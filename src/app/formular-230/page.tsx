@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function Formular230Page() {
   return (
     <div className={`da sp ${fontClasses}`}>
-      <a className="skip" href="#cum">
+      <a className="skip" href="#online">
         Sari la conținut
       </a>
       <TopBar />

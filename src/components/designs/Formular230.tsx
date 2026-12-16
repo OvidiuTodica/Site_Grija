@@ -1,31 +1,31 @@
 import { CopyButton } from "./ui";
+import { F230Frame } from "./F230Frame";
 import { faq230, groupIban, org, tel } from "./data";
 
 /** Content of the Formular 230 page; each design styles it under its own root class. */
 export function Formular230() {
   return (
     <>
-      <section className="f-hero" data-f-hero>
+      <section id="online" className="f-hero f-hero-form" data-f-hero>
         <div className="f-wrap">
-          <p className="f-kicker">Formularul 230 · redirecționează 3,5%</p>
-          <h1 className="f-title">
-            Dă <em>3,5%</em> din impozit satelor din Timiș.
-          </h1>
-          <p className="f-lead">
-            Nu te costă nimic. Impozitul l-ai plătit deja; tu alegi doar ca o parte din el să ajungă la noi, nu înapoi
-            la buget.
-          </p>
-          <p className="f-deadline">
-            <span>Termen</span> {org.deadline230}, pentru veniturile din 2026
-          </p>
-          <div className="f-actions">
-            <a className="f-btn" href="#date">
-              Copiază datele noastre
-            </a>
-            <a className="f-btn f-btn-ghost" href="#cum">
-              Vezi cele 3 variante
-            </a>
+          <div className="f-hero-head">
+            <div>
+              <p className="f-kicker">Formularul 230 · redirecționează 3,5%</p>
+              <h1 className="f-title">
+                Dă <em>3,5%</em> din impozit satelor din Timiș.
+              </h1>
+            </div>
+            <div>
+              <p className="f-lead">
+                Completezi, semnezi cu degetul sau cu mouse-ul și apeși „Trimite”. Nu te costă nimic: noi depunem
+                formularul la ANAF.
+              </p>
+              <p className="f-deadline">
+                <span>Termen</span> {org.deadline230}, pentru veniturile din 2026
+              </p>
+            </div>
           </div>
+          <F230Frame src={org.f230Url} />
         </div>
       </section>
 
@@ -48,7 +48,7 @@ export function Formular230() {
 
       <section id="cum" className="f-ways">
         <div className="f-wrap">
-          <h2 className="f-h2">Trei feluri în care îl poți depune</h2>
+          <h2 className="f-h2">Sau depune-l altfel</h2>
           <ol className="f-ways-list">
             <li data-pop>
               <span className="f-num">1</span>

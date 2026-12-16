@@ -197,34 +197,32 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.f-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+/* the hero is the form: a short head, then formular230.ro right under it */
+.f-hero-form {
+  display: block;
+  min-height: 0;
+  padding: 7rem 0 clamp(3rem, 8vh, 5rem);
 }
-.f-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0.7rem 1.4rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 0.2s, filter 0.2s;
+.f-hero-head {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: end;
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  margin-bottom: 1.75rem;
 }
-.f-btn:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.08);
+.f-hero-form .f-kicker {
+  margin-bottom: 0.9rem;
 }
-.f-btn:active {
-  transform: translateY(0) scale(0.98);
+.f-hero-form .f-title {
+  margin: 0;
+  font-size: clamp(2.3rem, 4.6vw, 4.2rem);
 }
-.f-btn-ghost {
-  background: transparent;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--line);
+.f-hero-form .f-lead {
+  margin: 0 0 1rem;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+}
+.f-hero-form .f-deadline {
+  margin: 0;
 }
 
 .f-facts {
@@ -258,6 +256,30 @@
 .f-sheet-sec,
 .f-faq {
   padding: clamp(4rem, 10vh, 7rem) 0;
+}
+
+/* online form from formular230.ro */
+.f-online-frame {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.3);
+}
+.f-online-frame iframe {
+  display: block;
+  width: 100%;
+  height: clamp(40rem, 82vh, 58rem);
+  border: 0;
+}
+.f-online-note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.f-online-note a {
+  color: var(--accent-text, var(--accent));
+  font-weight: 700;
+  text-underline-offset: 3px;
 }
 .f-h2 {
   margin: 0 0 1rem;
@@ -483,19 +505,23 @@
   .f-facts-in,
   .f-ways-list,
   .f-data-in,
-  .f-sheet-in {
+  .f-sheet-in,
+  .f-hero-head {
     grid-template-columns: 1fr;
   }
   .f-hero {
     min-height: auto;
-    padding-top: 6.5rem;
+    padding-top: 6rem;
+  }
+  .f-hero-head {
+    margin-bottom: 1.25rem;
   }
   .f-sheet {
     rotate: 0deg;
   }
-  .f-btn {
-    width: 100%;
-    justify-content: center;
+  /* phones: a little shorter than the screen, so the page can still be scrolled past the frame */
+  .f-online-frame iframe {
+    height: 78svh;
   }
 }
 

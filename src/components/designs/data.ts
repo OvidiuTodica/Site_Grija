@@ -24,6 +24,8 @@ export const org = {
   tiktokUrl: "https://www.tiktok.com/@grijapentruviata",
   // Next deadline for income earned in 2026 (25 May of the following year).
   deadline230: "25 mai 2027",
+  /** Our page on formular230.ro: donors fill and sign online, the platform sends the PDF to our account. */
+  f230Url: "https://formular230.ro/asociatia-grija-pentru-viata-timis",
 };
 
 export const tel = (p: string) => `tel:+4${p.replaceAll(" ", "")}`;
