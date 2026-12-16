@@ -1,5 +1,5 @@
 /**
- * The formular230.ro form, framed in our page on every screen.
+ * The formular230.ro form, framed at the top of our 230 page on every screen (loads right away: it is the page's point).
  * Donors fill and sign it here; the platform sends the PDF to our account.
  * The note keeps a way out for browsers that block the frame's session cookie (Safari).
  */
@@ -10,7 +10,6 @@ export function F230Frame({ src }: { src: string }) {
         <iframe
           src={src}
           title="Formularul 230 online pentru Asociația Grijă pentru Viață Timiș, pe formular230.ro"
-          loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"
         />
       </div>

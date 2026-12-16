@@ -102,22 +102,24 @@ test.describe("homepage on phones: details in the page", () => {
 test.describe("formular 230 online", () => {
   const f230 = "https://formular230.ro/asociatia-grija-pentru-viata-timis";
 
-  test("wide screens show the formular230.ro form in the page", async ({ page }) => {
+  test("the form is the first thing on the page, with no button in front of it", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/formular-230", { waitUntil: "load" });
-    await expect(page.locator(`#online iframe[src="${f230}"]`)).toHaveCount(1);
-    await expect(page.locator(`#online a.f-online-open[href="${f230}"]`)).toBeVisible();
-  });
-
-  test("phones show the form in the page too, shorter than the screen", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/formular-230", { waitUntil: "load" });
-    const frame = page.locator(`#online iframe[src="${f230}"]`);
-    await frame.scrollIntoViewIfNeeded();
+    const frame = page.locator(`section.f-hero iframe[src="${f230}"]`);
     await expect(frame).toBeVisible();
     const box = await frame.boundingBox();
+    expect(box!.y).toBeLessThan(900);
+    await expect(page.locator(`a[href="#online"]:not(.skip)`)).toHaveCount(0);
+  });
+
+  test("phones show the form at the top too, shorter than the screen", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/formular-230", { waitUntil: "load" });
+    const frame = page.locator(`section.f-hero iframe[src="${f230}"]`);
+    await expect(frame).toBeVisible();
+    const box = await frame.boundingBox();
+    expect(box!.y).toBeLessThan(844);
     expect(box!.width).toBeLessThanOrEqual(390);
     expect(box!.height).toBeLessThan(844);
-    await expect(page.locator(`#online a.f-online-open[href="${f230}"]`)).toBeVisible();
   });
 });

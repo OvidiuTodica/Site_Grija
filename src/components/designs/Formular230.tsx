@@ -6,27 +6,26 @@ import { faq230, groupIban, org, tel } from "./data";
 export function Formular230() {
   return (
     <>
-      <section className="f-hero" data-f-hero>
+      <section id="online" className="f-hero f-hero-form" data-f-hero>
         <div className="f-wrap">
-          <p className="f-kicker">Formularul 230 · redirecționează 3,5%</p>
-          <h1 className="f-title">
-            Dă <em>3,5%</em> din impozit satelor din Timiș.
-          </h1>
-          <p className="f-lead">
-            Nu te costă nimic. Impozitul l-ai plătit deja; tu alegi doar ca o parte din el să ajungă la noi, nu înapoi
-            la buget.
-          </p>
-          <p className="f-deadline">
-            <span>Termen</span> {org.deadline230}, pentru veniturile din 2026
-          </p>
-          <div className="f-actions">
-            <a className="f-btn" href="#online">
-              Completează online
-            </a>
-            <a className="f-btn f-btn-ghost" href="#date">
-              Copiază datele noastre
-            </a>
+          <div className="f-hero-head">
+            <div>
+              <p className="f-kicker">Formularul 230 · redirecționează 3,5%</p>
+              <h1 className="f-title">
+                Dă <em>3,5%</em> din impozit satelor din Timiș.
+              </h1>
+            </div>
+            <div>
+              <p className="f-lead">
+                Completezi, semnezi cu degetul sau cu mouse-ul și apeși „Trimite”. Nu te costă nimic: noi depunem
+                formularul la ANAF.
+              </p>
+              <p className="f-deadline">
+                <span>Termen</span> {org.deadline230}, pentru veniturile din 2026
+              </p>
+            </div>
           </div>
+          <F230Frame src={org.f230Url} />
         </div>
       </section>
 
@@ -44,24 +43,6 @@ export function Formular230() {
             <strong>2 ani</strong>
             <span>valabil, dacă bifezi opțiunea pe formular</span>
           </div>
-        </div>
-      </section>
-
-      <section id="online" className="f-online">
-        <div className="f-wrap">
-          <div className="f-online-head">
-            <div>
-              <h2 className="f-h2">Completează și semnează online</h2>
-              <p className="f-muted">
-                Scrii datele tale, semnezi cu degetul sau cu mouse-ul și apeși „Trimite”. Formularul ajunge la noi, iar
-                noi îl depunem la ANAF. Durează cam trei minute.
-              </p>
-            </div>
-            <a className="f-btn f-online-open" href={org.f230Url} target="_blank" rel="noreferrer">
-              Deschide formularul pe tot ecranul
-            </a>
-          </div>
-          <F230Frame src={org.f230Url} />
         </div>
       </section>
 
