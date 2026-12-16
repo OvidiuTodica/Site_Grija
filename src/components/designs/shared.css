@@ -532,9 +532,9 @@
   .f-sheet {
     rotate: 0deg;
   }
-  /* phones: no frame (F230Frame skips it), just the open button */
-  .f-online-head {
-    margin-bottom: 0;
+  /* phones: a little shorter than the screen, so the page can still be scrolled past the frame */
+  .f-online-frame iframe {
+    height: 78svh;
   }
   .f-btn {
     width: 100%;

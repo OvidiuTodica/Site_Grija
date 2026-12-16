@@ -109,10 +109,15 @@ test.describe("formular 230 online", () => {
     await expect(page.locator(`#online a.f-online-open[href="${f230}"]`)).toBeVisible();
   });
 
-  test("phones get only the open button, no frame", async ({ page }) => {
+  test("phones show the form in the page too, shorter than the screen", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/formular-230", { waitUntil: "load" });
+    const frame = page.locator(`#online iframe[src="${f230}"]`);
+    await frame.scrollIntoViewIfNeeded();
+    await expect(frame).toBeVisible();
+    const box = await frame.boundingBox();
+    expect(box!.width).toBeLessThanOrEqual(390);
+    expect(box!.height).toBeLessThan(844);
     await expect(page.locator(`#online a.f-online-open[href="${f230}"]`)).toBeVisible();
-    await expect(page.locator("#online iframe")).toHaveCount(0);
   });
 });
